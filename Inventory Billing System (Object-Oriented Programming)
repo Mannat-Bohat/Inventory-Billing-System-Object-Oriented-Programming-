@@ -1,0 +1,44 @@
+//Inventory Billing System (Object-Oriented Programming)
+#include <iostream>
+#include <vector>
+#include <iomanip>
+#include <string>
+
+class Item {
+private:
+    std::string name;
+    double price;
+    int quantity;
+public:
+    Item(std::string n, double p, int q) : name(n), price(p), quantity(q) {}
+    
+    double getTotal() const { return price * quantity; }
+    void printRow() const {
+        std::cout << std::left << std::setw(15) << name 
+                  << std::setw(10) << price 
+                  << std::setw(10) << quantity 
+                  << std::setw(10) << getTotal() << "\n";
+    }
+};
+
+int main() {
+    std::vector<Item> cart = {
+        Item("Laptop", 75000.0, 1),
+        Item("Mouse", 1200.0, 2),
+        Item("Keyboard", 2500.0, 1)
+    };
+
+    std::cout << "\n--- INVOICE ---\n";
+    std::cout << std::left << std::setw(15) << "Item" << std::setw(10) << "Price" 
+              << std::setw(10) << "Qty" << std::setw(10) << "Total" << "\n";
+    std::cout << "-------------------------------------------\n";
+    
+    double grandTotal = 0;
+    for (const auto& item : cart) {
+        item.printRow();
+        grandTotal += item.getTotal();
+    }
+    std::cout << "-------------------------------------------\n";
+    std::cout << "Grand Total: Rs. " << grandTotal << "\n";
+    return 0;
+}
